@@ -1,81 +1,33 @@
-// app/bathrooms/page.tsx
-import Image from "next/image";
-import Link from "next/link";
+import type { Metadata } from "next";
+import ServicePage from "../components/ServicePage";
 
-export default function BathroomsPage() {
+export const metadata: Metadata = {
+  title: "Office renovations",
+  description: "Office renovations across Durham Region: reception areas, private offices and boardrooms.",
+};
+
+export default function OfficePage() {
   return (
-    <main className="bg-white">
-      {/* HERO */}
-      <section className="relative h-[260px] w-full">
-        <Image
-          src="/niro-hero.png"
-          alt="Modern office interior"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="relative flex h-full items-center justify-center">
-          <h1 className="text-4xl font-semibold text-white md:text-5xl">
-            Office 
-          </h1>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-4 py-16 space-y-20">
-        {/* SECTION 1: TEXT + LARGE IMAGE */}
-        <section className="grid gap-12 md:grid-cols-2 items-center">
-          {/* TEXT */}
-          <div>
-            <h2 className="text-3xl font-semibold text-black">
-              Take the Stress Out of Your Office Renovation
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-              The team at Build With Dream designs and builds professional office
-              spaces across Durham Region. Whether you&apos;re refreshing a
-              single room or reconfiguring your entire workplace, we manage every
-              stage—from planning and design to construction and finishing
-              touches—so your team can stay focused on work, not the renovation.
-            </p>
-
-            <ul className="mt-4 list-disc pl-5 space-y-1 text-sm text-slate-700 md:text-base">
-              <li>Reception &amp; lobby areas</li>
-              <li>Private offices &amp; workstations</li>
-              <li>Boardrooms &amp; meeting spaces</li>
-            </ul>
-
-            <Link href="/contact-us">
-              <button className="mt-6 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-                Contact Us
-              </button>
-            </Link>
-          </div>
-
-          {/* LARGE IMAGE */}
-          <div className="relative h-[360px] w-full md:h-[420px]">
-            <Image
-              src="/niro-hero.png"
-              alt="Renovated office workspace"
-              fill
-              className="object-cover rounded-lg shadow-lg"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              loading="lazy"
-            />
-          </div>
-        </section>
-
-        {/* SECTION 2: SUPPORTING COPY */}
-        <section className="max-w-3xl">
-          <h3 className="text-2xl font-semibold text-black">
-            Spaces That Work As Hard As Your Team
-          </h3>
-          <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-            From front-of-house to back-of-office, we create environments that
-            support productivity, client meetings, and day-to-day operations.
-            Our team coordinates trades, timelines, and finishes to keep your
-            renovation on schedule and aligned with your brand.
-          </p>
-        </section>
-      </div>
-    </main>
+    <ServicePage
+      slug="office"
+      subject="office"
+      eyebrow="Office renovations"
+      title="Take the stress out of your office renovation."
+      intro={[
+        "The team at Build With Dream designs and builds professional office spaces across Durham Region.",
+        "Whether you're refreshing a single room or reconfiguring your entire workplace, we manage every stage, from planning and design to construction and finishing touches, so your team can stay focused on work, not the renovation.",
+      ]}
+      heroImage="/web/niro-hero.jpg"
+      heroAlt="An office reception area with a living green wall"
+      highlights={["Reception and lobby areas", "Private offices and workstations", "Boardrooms and meeting spaces"]}
+      gallery={[]}
+      quoteType="Office"
+      extra={{
+        title: "Spaces that work as hard as your team.",
+        text: "From front of house to back of office, we create environments that support productivity, client meetings and day-to-day operations. Our team coordinates trades, timelines and finishes to keep your renovation on schedule and aligned with your brand.",
+        image: "/web/niro-law.jpg",
+        imageAlt: "An office lounge with a green wall and white sofa",
+      }}
+    />
   );
 }

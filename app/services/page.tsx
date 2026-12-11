@@ -1,223 +1,103 @@
-// app/services/page.tsx
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import QuoteButton from "../components/QuoteButton";
+import CtaBand from "../components/CtaBand";
+import { CONTACT, SERVICES } from "../lib/site";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description: "Kitchen, washroom, basement, full-home and office renovations across Durham Region and the GTA.",
+};
+
+const details: Record<string, { lead: string; text: string }> = {
+  washroom: {
+    lead: "Step into a space designed for comfort, style and everyday ease.",
+    text: "From sleek modern updates to complete washroom overhauls, we create rooms that elevate your daily routine. Thoughtful lighting, smart storage and quality finishes come together to make your washroom feel tailored to you.",
+  },
+  kitchen: {
+    lead: "Step into a kitchen designed for comfort, style and everyday living.",
+    text: "From sleek modern upgrades to complete kitchen transformations, we create spaces that elevate how you cook, gather and connect. Thoughtful layouts, smart storage and quality finishes make your kitchen feel tailored to you.",
+  },
+  basement: {
+    lead: "Make the most of the space you already have.",
+    text: "We transform underused basements into comfortable, functional living spaces, whether it's a family room, home office or entertainment area. Thoughtful layouts and quality finishes make it feel like a natural extension of your home.",
+  },
+  home: {
+    lead: "Fresh, functional and uniquely yours.",
+    text: "From modern upgrades to complete home makeovers, we design and build spaces that feel new. Every detail, from layout to finishes, is crafted to elevate how you live every day.",
+  },
+  office: {
+    lead: "A workspace that reflects your brand.",
+    text: "From reception areas to boardrooms, we deliver modern, functional environments that support productivity, make a strong impression on clients and keep operations running smoothly.",
+  },
+};
+
+const order = ["kitchen", "washroom", "basement", "home", "office"];
 
 export default function ServicesPage() {
+  const list = order.map((slug) => SERVICES.find((s) => s.slug === slug)!).filter(Boolean);
   return (
-    <main className="bg-white">
-      {/* HERO */}
-      <section className="relative h-[260px] w-full">
-        <Image
-          src="assets/living-2.jpg" // put a bathroom header img here
-          alt="Bathroom sinks"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="relative flex h-full items-center justify-center">
-          <h1 className="text-4xl font-semibold text-white md:text-5xl">
-            Services
-          </h1>
+    <main>
+      <section className="bg-night text-white">
+        <div className="container-x py-14 md:py-20">
+          <p className="eyebrow-light">Our services</p>
+          <h1 className="h-display mt-3 max-w-3xl">Renovations for every room, and every kind of space.</h1>
+          <p className="mt-5 max-w-2xl text-lg text-brand-100/90">
+            Residential and commercial renovations across {CONTACT.area}, from design through construction and installation.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <QuoteButton source="Services hero" className="btn btn-primary h-14 px-8 text-lg">Get a quote</QuoteButton>
+            <a href={CONTACT.phoneHref} className="btn btn-ghost-light h-14 px-7 text-lg">
+              <Phone className="h-4 w-4" aria-hidden="true" /> {CONTACT.phone}
+            </a>
+          </div>
+          <nav aria-label="Jump to a service" className="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+            {list.map((s) => (
+              <a key={s.slug} href={`#${s.slug}`} className="shrink-0 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
+                {s.name}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* CONTENT WRAPPER */}
-      <div className="mx-auto max-w-6xl px-4 py-16 space-y-16 md:space-y-20">
+      <section className="py-14 md:py-20">
+        <div className="container-x flex flex-col gap-14 md:gap-20">
+          {list.map((s, i) => (
+            <article key={s.slug} id={s.slug} className="grid scroll-mt-24 items-center gap-6 md:grid-cols-2 md:gap-14">
+              <Link href={s.href} className={`group block overflow-hidden rounded-3xl ${i % 2 ? "md:order-2" : ""}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.image} alt={s.name} loading={i ? "lazy" : "eager"} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+              </Link>
+              <div>
+                <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="h-section mt-1">{s.name}</h2>
+                <p className="mt-4 text-lg font-semibold text-ink">{details[s.slug].lead}</p>
+                <p className="mt-2 text-lg leading-relaxed text-slate-600">{details[s.slug].text}</p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <QuoteButton preset={s.quoteType} source={`Services page ${s.name}`} className="btn btn-primary">Get a quote</QuoteButton>
+                  <Link href={s.href} className="inline-flex items-center gap-1 font-semibold text-brand-600 hover:gap-2 transition-all">
+                    Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
 
-
-        {/* SECTION 1 – Bathroom Renovations */}
-        <section className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-          {/* Circle image */}
-          <div className="flex justify-center md:justify-start md:w-1/2">
-            <div className="relative aspect-square w-72 max-w-full overflow-hidden rounded-full shadow-md">
-              <Image
-                src="/bathroom.jpg"
-                alt="Luxury bathroom renovation"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 80vw"
-              />
-            </div>
-          </div>
-
-          {/* Text */}
-          <div className="md:w-1/2 md:pl-8">
-            <h2 className="text-2xl font-semibold text-[#0574C9]">
-              Washroom Transformations
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-              Step into a space designed for comfort, style, and everyday ease.
-               From sleek modern updates to complete washroom overhauls, we create rooms that elevate your daily routine. Thoughtful lighting, smart storage, and quality finishes come together to make your
-               washroom feel beautifully tailored to you.
+          <div className="rounded-3xl border-2 border-dashed border-slate-300 p-6 text-center sm:p-10">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Something else in mind?</h2>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-slate-600">
+              Not every project fits a category. Tell us what you&apos;re planning and we&apos;ll let you know how we can help.
             </p>
-
-            <Link href="/bathrooms">
-              <button className="mt-8 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-                Learn More
-              </button>
-            </Link>
+            <QuoteButton preset="Something else" source="Services page something else" className="btn btn-primary mt-6">
+              Tell us about your project
+            </QuoteButton>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Divider line */}
-        <div className="h-px w-full bg-blue-100" />
-
-        {/* SECTION 1 – Kitchen Renovations */}
-        <section className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-          {/* Circle image */}
-          <div className="flex justify-center md:justify-start md:w-1/2">
-            <div className="relative aspect-square w-72 max-w-full overflow-hidden rounded-full shadow-md">
-              <Image
-                src="/assets/kitchen-4.jpg"
-                alt="Luxury kitchen renovation"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 80vw"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          {/* Text */}
-          <div className="md:w-1/2 md:pl-8">
-            <h2 className="text-2xl font-semibold text-[#0574C9]">
-              Kitchen Transformations
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-             Step into a kitchen designed for comfort, style, and everyday living.
-From sleek modern upgrades to complete kitchen transformations, we create spaces that elevate how you cook, gather,
- and connect. Thoughtful layouts, smart storage, and quality finishes come 
-together to make your kitchen feel beautifully tailored to you.
-            </p>
-
-            <Link href="/kitchen-renovation">
-              <button className="mt-8 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-                Learn More
-              </button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Divider line */}
-        <div className="h-px w-full bg-blue-100" />
-
-        {/* SECTION 3 – Basement */}
-<section className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-  {/* Circle image */}
-  <div className="flex justify-center md:justify-start md:w-1/2">
-    <div className="relative aspect-square w-72 max-w-full overflow-hidden rounded-full shadow-md">
-      <Image
-        src="/assets/basement-3.jpg"
-        alt="Basement renovation transformation"
-        fill
-        className="object-cover"
-        sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 80vw"
-        loading="lazy"
-      />
-    </div>
-  </div>
-
-  {/* Text */}
-  <div className="md:w-1/2 md:pl-8">
-    <h2 className="text-2xl font-semibold text-[#0574C9]">
-      Basement Renovations
-    </h2>
-    <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-      We transform underused basements into comfortable, functional living
-      spaces—whether it’s a family room, home office, or entertainment area.
-      Thoughtful layouts and quality finishes ensure your basement feels like a
-      natural extension of your home.
-    </p>
-
-    <Link href="/basement-renovations">
-      <button className="mt-8 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-        Learn More
-      </button>
-    </Link>
-  </div>
-</section>
-
-
-        {/* Divider line */}
-        <div className="h-px w-full bg-blue-100" />
-
-        {/* SECTION 3 – HOME TRANS */}
-        <section className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-          {/* Circle image */}
-          <div className="flex justify-center md:justify-start md:w-1/2">
-            <div className="relative aspect-square w-72 max-w-full overflow-hidden rounded-full shadow-md">
-              <Image
-                src="/assets/living-1.jpg"
-                alt="Luxury bathroom renovation"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 80vw"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          {/* Text */}
-          <div className="md:w-1/2 md:pl-8">
-            <h2 className="text-2xl font-semibold text-[#0574C9]">
-              Home Transformation 
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-             From modern upgrades to complete home makeovers, we design and build spaces that feel fresh,
-             functional, and uniquely yours. Every detail—from layout to
-             finishes—is crafted to elevate how you live every day.
-            </p>
-
-            <Link href="/home-transformation">
-              <button className="mt-8 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-                Learn More
-              </button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Divider line */}
-        <div className="h-px w-full bg-blue-100" />
-
-        {/*SECTION 3 –OFfice */}
-        <section className="flex flex-col items-center gap-10 md:flex-row md:items-center">
-          {/* Circle image */}
-          <div className="flex justify-center md:justify-start md:w-1/2">
-            <div className="relative aspect-square w-72 max-w-full overflow-hidden rounded-full shadow-md">
-              <Image
-                src="/niro-law.png"
-                alt="Office renovation with statement wall"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 80vw"
-              />
-            </div>
-          </div>
-
-          {/* Text */}
-          <div className="md:w-1/2 md:pl-8">
-            <h2 className="text-2xl font-semibold text-[#0574C9]">
-              Office Renovations
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 md:text-base">
-            Create a workspace that reflects your brand and supports productivity. From reception areas to boardrooms, we deliver modern, functional
-             environments that enhance client impressions and keep operations running smoothly.
-            </p>
-
-            <Link href="/office-renovations">
-              <button className="mt-8 rounded bg-[#0574C9] px-6 py-2 text-sm font-semibold text-white hover:bg-[#0462A6]">
-                Learn More
-              </button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Divider line */}
-        <div className="h-px w-full bg-blue-100" />
-
-        
-
-      </div>
+      <CtaBand source="Services closing band" />
     </main>
   );
 }

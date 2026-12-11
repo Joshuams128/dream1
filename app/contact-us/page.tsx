@@ -1,269 +1,88 @@
-"use client";
+import type { Metadata } from "next";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import QuoteForm from "../components/quote/QuoteForm";
+import TrustLogos from "../components/TrustLogos";
+import { CONTACT } from "../lib/site";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useForm, ValidationError } from '@formspree/react';
+export const metadata: Metadata = {
+  title: "Contact and quotes",
+  description: "Get a quote from Dream Build Group, or call 416-738-8654. Renovations across Durham Region and the GTA.",
+};
 
 export default function ContactPage() {
-  const [state, handleSubmit] = useForm("mkgdlkvz");
-
-  if (state.succeeded) {
-    return (
-      <main className="bg-white">
-        <section className="mx-auto max-w-6xl px-4 py-12">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-slate-900 md:text-4xl mb-4">
-              Thank You!
-            </h1>
-            <p className="text-lg text-slate-600 mb-8">
-              Your message has been sent successfully. We'll get back to you soon!
-            </p>
-            <Link
-              href="/"
-              className="inline-block rounded-lg bg-[#0574C9] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f]"
-            >
-              Return Home
-            </Link>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
   return (
-    <main className="bg-white">
-      <section className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
-          {/* FORM SECTION - LEFT SIDE */}
-          <div className="flex flex-col space-y-6 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm lg:p-8">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-[#0574C9]">
-                Send Us A Message
-              </p>
-              <h1 className="text-3xl font-bold text-slate-900 md:text-4xl">
-                Renovations, built around your vision
-              </h1>
-              <p className="mt-2 text-sm text-slate-600">
-                Tell us about your project, and the Build With Dream Group will reach out to help bring your ideas to life.
-              </p>
-            </div>
-
-            <form className="grid gap-4 md:grid-cols-2 flex-1" onSubmit={handleSubmit} noValidate>
-              <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="name">
-                  Name*
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-[#0574C9] focus:outline-none"
-                  placeholder="Your Name"
-                  required
-                />
-                <ValidationError prefix="Name" field="name" errors={state.errors} />
-              </div>
-
-              <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="email">
-                  Email*
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-[#0574C9] focus:outline-none"
-                  placeholder="name@email.com"
-                  required
-                />
-                <ValidationError prefix="Email" field="email" errors={state.errors} />
-              </div>
-
-              <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="phone">
-                  Your Phone Number*
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-[#0574C9] focus:outline-none"
-                  placeholder="000-000-0000"
-                  required
-                />
-                <ValidationError prefix="Phone" field="phone" errors={state.errors} />
-              </div>
-
-              <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="service">
-                  Service of Interest
-                </label>
-                <select
-                  id="service"
-                  name="service"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-[#0574C9] focus:outline-none"
-                  defaultValue="bathrooms"
-                >
-                  <option value="bathrooms">Washroom Transformation</option>
-                  <option value="kitchens">Kitchen Transformation</option>
-                  <option value="office"> Office Renovations</option>
-                  <option value="home">Home Improvement Services</option>
-                  <option value="basement">Basement Renovations</option>
-                   <option value="else">Something Else</option>
-
-
-                </select>
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="details">
-                  Tell us a little more about your project*
-                </label>
-                <textarea
-                  id="details"
-                  name="details"
-                  rows={5}
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-[#0574C9] focus:outline-none"
-                  placeholder="Describe your project, timeline, and address."
-                  required
-                ></textarea>
-                <ValidationError prefix="Details" field="details" errors={state.errors} />
-              </div>
-
-              <div className="md:col-span-2">
-                <button
-                  type="submit"
-                  disabled={state.submitting}
-                  className="w-full rounded-lg bg-[#0574C9] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {state.submitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </div>
-            </form>
-          </div>
-
-          {/* WHO TRUSTS US SECTION - RIGHT SIDE */}
-          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
-            {/* CONTACT US */}
-            <div className="text-center border-b border-slate-200 pb-6">
-              <h2 className="text-2xl font-bold text-slate-900">
-                Contact Us
-              </h2>
-              <div className="mt-4 space-y-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Phone</p>
-                  <a
-                    href="tel:4167388654"
-                    className="text-lg font-medium text-[#0574C9] hover:underline"
-                  >
-                    416-738-8654
-                  </a>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Email</p>
-                  <a
-                    href="mailto:info@buildwithdream.com"
-                    className="text-sm font-medium text-[#0574C9] hover:underline break-all"
-                  >
-                    info@buildwithdream.com
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Who Trusts Us
-              </p>
-              <h2 className="mt-2 text-2xl font-bold text-slate-900">
-                Who We've Worked With
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                We're proud to support homeowners and organizations across the GTA with reliable renovations and consistent craftsmanship.
-              </p>
-            </div>
-
-            {/* LOGO GRID */}
-            <div className="grid grid-cols-2 gap-4">
-              {/* Brand 1 */}
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="relative h-16 w-full">
-                  <Image
-                    src="/eastfm_logo.png"
-                    alt="EastFM"
-                    fill
-                    className="object-contain"
-                    sizes="150px"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-2 text-xs font-semibold text-slate-900">EastFM</p>
-              </div>
-
-              {/* Brand 2 */}
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="relative h-16 w-full">
-                  <Image
-                    src="/niro-law-scale.png"
-                    alt="Niro Law"
-                    fill
-                    className="object-contain"
-                    sizes="150px"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-2 text-xs font-semibold text-slate-900">
-                  Niro Law
-                </p>
-              </div>
-
-              {/* Brand 3 */}
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="relative h-16 w-full">
-                  <Image
-                    src="/Vishnu-Mandir-Logo.png"
-                    alt="Vishnu Mandir"
-                    fill
-                    className="object-contain"
-                    sizes="150px"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-2 text-xs font-semibold text-slate-900">
-                  Vishnu Mandir
-                </p>
-              </div>
-
-              {/* Brand 4 */}
-              <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center">
-                <div className="relative h-16 w-full">
-                  <Image
-                    src="/insurance-logo-small.png"
-                    alt="Desjardins Insurance"
-                    fill
-                    className="object-contain"
-                    sizes="150px"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-2 text-xs font-semibold text-slate-900">
-                  Desjardins Insurance
-                </p>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="mt-6 flex justify-center border-t border-slate-200 pt-6">
-              <Link
-                href="tel:4167388654"
-                className="inline-block rounded-lg bg-[#0574C9] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f]"
-              >
-                Call Now
-              </Link>
-            </div>
-          </div>
-
+    <main className="bg-mist">
+      <section className="bg-night text-white">
+        <div className="container-x pt-12 pb-28 md:pt-16 md:pb-36">
+          <p className="eyebrow-light">Contact and quotes</p>
+          <h1 className="h-display mt-3 max-w-2xl">Let&apos;s talk about your project.</h1>
+          <p className="mt-5 max-w-xl text-lg text-brand-100/90">
+            Answer three quick questions and Dream Build will reach out to help bring your ideas to life. Prefer to talk? Give us a call.
+          </p>
         </div>
+      </section>
+
+      <section className="container-x -mt-20 grid gap-6 pb-16 md:-mt-28 md:grid-cols-[1.25fr_1fr] md:gap-8 md:pb-24">
+        <div className="card overflow-hidden shadow-[0_30px_60px_-30px_rgba(15,23,42,.45)]">
+          <QuoteForm source="Contact page" />
+        </div>
+
+        <aside className="flex flex-col gap-6">
+          <div className="card p-6 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight">Reach us directly</h2>
+            <ul className="mt-5 flex flex-col gap-4">
+              <li>
+                <a href={CONTACT.phoneHref} className="group flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white" aria-hidden="true">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">Phone</span>
+                    <span className="text-lg font-semibold group-hover:text-brand-600">{CONTACT.phone}</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.emailHref} className="group flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600" aria-hidden="true">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">Email</span>
+                    <span className="block font-semibold break-all group-hover:text-brand-600">{CONTACT.email}</span>
+                  </span>
+                </a>
+              </li>
+              <li className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600" aria-hidden="true">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">Service area</span>
+                  <span className="font-semibold">{CONTACT.area}</span>
+                </span>
+              </li>
+            </ul>
+            <div className="mt-6 flex gap-3 border-t border-slate-200 pt-6">
+              <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-11 flex-1 px-4 text-[15px]">
+                <Instagram className="h-4 w-4" aria-hidden="true" /> Instagram
+              </a>
+              <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-11 flex-1 px-4 text-[15px]">
+                <Facebook className="h-4 w-4" aria-hidden="true" /> Facebook
+              </a>
+            </div>
+          </div>
+
+          <div className="card p-6 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight">Who we&apos;ve worked with</h2>
+            <p className="mt-2 text-[15px] text-slate-600">
+              Homeowners and organizations across the GTA trust us with reliable renovations and consistent craftsmanship.
+            </p>
+            <div className="mt-5">
+              <TrustLogos compact />
+            </div>
+          </div>
+        </aside>
       </section>
     </main>
   );

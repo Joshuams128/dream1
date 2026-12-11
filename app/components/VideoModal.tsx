@@ -23,29 +23,28 @@ export default function VideoModal({ src, poster }: Props) {
     <>
       {/* thumbnail / preview (click to open modal) */}
       <div
-        className="relative w-full max-w-xl mx-auto md:max-w-none overflow-hidden rounded-lg shadow-lg bg-black flex items-center justify-center cursor-pointer"
+        className="group relative w-full overflow-hidden rounded-3xl bg-black flex items-center justify-center cursor-pointer shadow-[0_30px_60px_-30px_rgba(15,23,42,.6)]"
         onClick={() => setOpen(true)}
         role="button"
-        aria-label="Open video in large view"
+        tabIndex={0}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); } }}
+        aria-label="Play the project video"
       >
         <video
           src={src}
           poster={poster}
-          className="w-full h-56 md:h-64 lg:h-130 object-cover rounded-lg"
+          className="w-full aspect-[4/5] sm:aspect-video md:aspect-[4/5] lg:aspect-[5/6] object-cover"
           playsInline
           autoPlay
           muted
           loop
         />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-14 w-14 text-white/90"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M8 5v14l11-7z" />
-          </svg>
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand-600 shadow-lg transition group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" className="ml-1 h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
         </div>
       </div>
 
