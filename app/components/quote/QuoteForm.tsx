@@ -73,6 +73,13 @@ export default function QuoteForm({ preset = null, source = "Website", onClose, 
 
     setStatus("sending");
     const service = type === "Something else" ? `Something else: ${other.trim()}` : type;
+    // Only the live site sends quotes. Preview and local builds act as if sent, so tests never reach the inbox.
+    const live = /(^|\.)buildwithdream\.com$/.test(window.location.hostname);
+    if (!live) {
+      console.info("Quote form: preview build, request not sent", { service, name: name.trim() });
+      setStatus("sent");
+      return;
+    }
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
