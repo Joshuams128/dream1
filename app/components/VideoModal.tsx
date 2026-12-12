@@ -7,9 +7,20 @@ type Props = {
   poster?: string;
 };
 
+/**
+ * Inline preview video that opens a larger player on click.
+ *
+ * The preview only loads and plays while it is actually on screen
+ * (IntersectionObserver). A copy hidden with display:none (for example the
+ * mobile-only or desktop-only placement) never intersects, so it never
+ * downloads or decodes the video. This keeps the first page load light.
+ */
 export default function VideoModal({ src, poster }: Props) {
   const [open, setOpen] = useState(false);
-  const modalRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLVideoElement | null>(null);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -19,23 +30,61 @@ export default function VideoModal({ src, poster }: Props) {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // Load the preview only when it scrolls into view, and pause it when it
+  // leaves the screen.
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          previewRef.current?.play().catch(() => {});
+        } else {
+          previewRef.current?.pause();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Only one video plays at a time: pause the preview while the large
+  // player is open, resume it afterwards if it is still on screen.
+  useEffect(() => {
+    const v = previewRef.current;
+    if (!v || !shouldLoad) return;
+    if (open) {
+      v.pause();
+    } else if (visibleRef.current) {
+      v.play().catch(() => {});
+    }
+  }, [open, shouldLoad]);
+
   return (
     <>
       {/* thumbnail / preview (click to open modal) */}
       <div
+        ref={wrapperRef}
         className="relative w-full max-w-xl mx-auto md:max-w-none overflow-hidden rounded-lg shadow-lg bg-black flex items-center justify-center cursor-pointer"
         onClick={() => setOpen(true)}
         role="button"
         aria-label="Open video in large view"
       >
         <video
-          src={src}
+          ref={previewRef}
+          src={shouldLoad ? src : undefined}
           poster={poster}
           className="w-full h-56 md:h-64 lg:h-130 object-cover rounded-lg"
           playsInline
-          autoPlay
           muted
           loop
+          preload={shouldLoad ? "auto" : "none"}
         />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <svg
@@ -60,7 +109,6 @@ export default function VideoModal({ src, poster }: Props) {
           <div
             className="relative mx-auto w-full max-w-4xl"
             onClick={(e) => e.stopPropagation()}
-            ref={modalRef}
           >
             <button
               onClick={() => setOpen(false)}
@@ -71,9 +119,11 @@ export default function VideoModal({ src, poster }: Props) {
 
             <video
               src={src}
+              poster={poster}
               className="w-full h-auto max-h-[90vh] bg-black rounded"
               controls
               autoPlay
+              playsInline
             />
           </div>
         </div>

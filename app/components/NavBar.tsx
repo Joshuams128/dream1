@@ -24,7 +24,7 @@ export function NavBar() {
         <Link href="/" className="flex items-center gap-3">
           <div className="relative h-16 w-16 md:h-20 md:w-20">
             <Image
-              src="/assets/logo-blue-1.png"
+              src="/web/logo-blue.png"
               alt="Build With Dream logo"
               fill
               className="object-contain"

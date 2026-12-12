@@ -9,7 +9,7 @@ export default function Home() {
       {/* HERO SECTION */}
       <section className="relative min-h-[420px] w-full md:min-h-[560px] lg:min-h-[640px]">
         <Image
-          src="/hero.jpg"
+          src="/web/hero.jpg"
           alt="Construction Hero"
           fill
           priority
@@ -54,7 +54,7 @@ export default function Home() {
       <section className="bg-[#f5f7f8] py-8 block md:hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
-            <VideoModal src="/assets/basement-video.mov" />
+            <VideoModal src="/web/basement-video.mp4" poster="/web/basement-video-poster.jpg" />
           </div>
         </div>
       </section>
@@ -98,7 +98,7 @@ export default function Home() {
 
             {/* RIGHT SIDE — VIDEO (hidden on mobile) */}
             <div className="md:w-1/2 hidden md:block">
-              <VideoModal src="/assets/basement-video.mov" />
+              <VideoModal src="/web/basement-video.mp4" poster="/web/basement-video-poster.jpg" />
             </div>
           </div>
         </div>
@@ -213,7 +213,7 @@ export default function Home() {
             <div className="bg-white shadow p-5">
               <div className="relative h-48 w-full">
                 <Image
-                  src="/bathroom.jpg"
+                  src="/web/bathroom.jpg"
                   alt="Bathroom Renovations"
                   fill
                   className="object-cover"
@@ -233,7 +233,7 @@ export default function Home() {
             <div className="bg-white shadow p-5">
               <div className="relative h-48 w-full">
                 <Image
-                  src="/stone.jpg"
+                  src="/web/stone.jpg"
                   alt="Full-Home Modernizations"
                   fill
                   className="object-cover"
@@ -253,7 +253,7 @@ export default function Home() {
             <div className="bg-white shadow p-5">
               <div className="relative h-48 w-full">
                 <Image
-                  src="/niro-law.png"
+                  src="/web/niro-law.jpg"
                   alt="Office Renovations"
                   fill
                   className="object-cover"
