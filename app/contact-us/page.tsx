@@ -2,12 +2,74 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useForm, ValidationError } from '@formspree/react';
+import { useEffect, useRef, useState } from "react";
+import TrackedPhone from "../components/TrackedPhone";
+import { FORMSPREE_ENDPOINT, getTouch, LEADGEN_CLIENT, LEADGEN_URL } from "../lib/leadgen";
+
+// The form's option values, as the lead gen dashboard names the services.
+const SERVICE_NAMES: Record<string, string> = {
+  bathrooms: "Bathroom renovation",
+  kitchens: "Kitchen renovation",
+  office: "Office renovation",
+  home: "Whole home transformation",
+  basement: "Basement renovation",
+  else: "Other",
+};
+
+type Status = "idle" | "submitting" | "succeeded" | "failed";
 
 export default function ContactPage() {
-  const [state, handleSubmit] = useForm("mkgdlkvz");
+  const [status, setStatus] = useState<Status>("idle");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
-  if (state.succeeded) {
+  // Sends the enquiry to the lead gen app, which saves it and emails it to
+  // info@buildwithdream.com through Resend. If that fails, or the app isn't
+  // switched on yet, it goes through Formspree exactly as before.
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("submitting");
+    const fields = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
+
+    if (LEADGEN_URL) {
+      try {
+        const res = await fetch(`${LEADGEN_URL}/api/forms/${LEADGEN_CLIENT}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: fields.name,
+            email: fields.email,
+            phone: fields.phone,
+            service: SERVICE_NAMES[fields.service] ?? fields.service,
+            message: fields.details,
+            company_website: fields.company_website,
+            form_started_at: startedAt.current,
+            page: window.location.pathname,
+            ...getTouch(),
+          }),
+        });
+        if (res.ok) return setStatus("succeeded");
+      } catch {
+        // fall through to Formspree
+      }
+    }
+
+    try {
+      if (fields.company_website) return setStatus("succeeded"); // spam bot filled the hidden field
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ name: fields.name, email: fields.email, phone: fields.phone, service: fields.service, details: fields.details }),
+      });
+      setStatus(res.ok ? "succeeded" : "failed");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  if (status === "succeeded") {
     return (
       <main className="bg-white">
         <section className="mx-auto max-w-6xl px-4 py-12">
@@ -48,7 +110,12 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <form className="grid gap-4 md:grid-cols-2 flex-1" onSubmit={handleSubmit} noValidate>
+            <form className="grid gap-4 md:grid-cols-2 flex-1" onSubmit={handleSubmit}>
+              {/* Hidden from people; spam bots fill it in. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="company_website">Leave this empty</label>
+                <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="md:col-span-1">
                 <label className="block text-sm font-medium text-slate-700" htmlFor="name">
                   Name*
@@ -61,7 +128,6 @@ export default function ContactPage() {
                   placeholder="Your Name"
                   required
                 />
-                <ValidationError prefix="Name" field="name" errors={state.errors} />
               </div>
 
               <div className="md:col-span-1">
@@ -76,7 +142,6 @@ export default function ContactPage() {
                   placeholder="name@email.com"
                   required
                 />
-                <ValidationError prefix="Email" field="email" errors={state.errors} />
               </div>
 
               <div className="md:col-span-1">
@@ -91,7 +156,6 @@ export default function ContactPage() {
                   placeholder="000-000-0000"
                   required
                 />
-                <ValidationError prefix="Phone" field="phone" errors={state.errors} />
               </div>
 
               <div className="md:col-span-1">
@@ -127,16 +191,20 @@ export default function ContactPage() {
                   placeholder="Describe your project, timeline, and address."
                   required
                 ></textarea>
-                <ValidationError prefix="Details" field="details" errors={state.errors} />
               </div>
 
               <div className="md:col-span-2">
+                {status === "failed" && (
+                  <p className="mb-3 text-sm text-red-600">
+                    Sorry, your message didn&apos;t send. Please call us or email info@buildwithdream.com.
+                  </p>
+                )}
                 <button
                   type="submit"
-                  disabled={state.submitting}
+                  disabled={status === "submitting"}
                   className="w-full rounded-lg bg-[#0574C9] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {state.submitting ? 'Sending...' : 'Send Message'}
+                  {status === "submitting" ? 'Sending...' : 'Send Message'}
                 </button>
               </div>
             </form>
@@ -152,12 +220,7 @@ export default function ContactPage() {
               <div className="mt-4 space-y-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Phone</p>
-                  <a
-                    href="tel:4167388654"
-                    className="text-lg font-medium text-[#0574C9] hover:underline"
-                  >
-                    416-738-8654
-                  </a>
+                  <TrackedPhone className="text-lg font-medium text-[#0574C9] hover:underline" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Email</p>
@@ -254,12 +317,9 @@ export default function ContactPage() {
 
             {/* CTA */}
             <div className="mt-6 flex justify-center border-t border-slate-200 pt-6">
-              <Link
-                href="tel:4167388654"
-                className="inline-block rounded-lg bg-[#0574C9] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f]"
-              >
+              <TrackedPhone className="inline-block rounded-lg bg-[#0574C9] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#045e9f]">
                 Call Now
-              </Link>
+              </TrackedPhone>
             </div>
           </div>
 
